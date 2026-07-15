@@ -1,0 +1,41 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Gml.Launcher.Views.Components">
+    <Design.PreviewWith>
+        <Border Background="{DynamicResource BackgroundColor}">
+            <controls:BadgeComponent />
+        </Border>
+    </Design.PreviewWith>
+
+    <Style Selector="controls|BadgeComponent">
+
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="10, 5" />
+        <Setter Property="CornerRadius" Value="50" />
+        <Setter Property="Foreground" Value="{DynamicResource ContentColor}" />
+
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Classes="IosGlass"
+                        Opacity="0.55"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}"
+                        BorderThickness="{TemplateBinding BorderThickness}">
+                    <Border.BorderBrush>
+                        <LinearGradientBrush StartPoint="0%, 0%" EndPoint="100%, 0%">
+                            <GradientStop Offset="0.0" Color="Transparent" />
+                            <GradientStop Offset="0.3" Color="#F3E600" />
+                            <GradientStop Offset="0.7" Color="#F3E600" />
+                            <GradientStop Offset="1.0" Color="Transparent" />
+                        </LinearGradientBrush>
+                    </Border.BorderBrush>
+                    <TextBlock Text="{TemplateBinding Text}"
+                               FontWeight="Medium"
+                               Foreground="{TemplateBinding Foreground}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+</Styles>

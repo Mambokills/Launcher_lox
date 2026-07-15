@@ -1,0 +1,34 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Gml.Launcher.Views.Components"
+        xmlns:avalonia="clr-namespace:TheArtOfDev.HtmlRenderer.Avalonia;assembly=Avalonia.HtmlRenderer">
+    <Design.PreviewWith>
+        <controls:NewsComponent />
+    </Design.PreviewWith>
+
+    <Style Selector="controls|NewsComponent">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Classes="IosGlass"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="20">
+                    <Border.BorderBrush>
+                        <LinearGradientBrush StartPoint="0%, 0%" EndPoint="100%, 0%">
+                            <GradientStop Offset="0.0" Color="Transparent" />
+                            <GradientStop Offset="0.3" Color="#F3E600" />
+                            <GradientStop Offset="0.7" Color="#F3E600" />
+                            <GradientStop Offset="1.0" Color="Transparent" />
+                        </LinearGradientBrush>
+                    </Border.BorderBrush>
+
+                    <StackPanel>
+                        <TextBlock Classes="HeadlineText" Text="{TemplateBinding Title}" />
+                        <avalonia:HtmlPanel x:Name="HtmlPanel" Text="{TemplateBinding Description}" Margin="0, 0, 0, 10" />
+                        <TextBlock Classes="FormText" FontSize="12" Text="{TemplateBinding Date}" Margin="0, 10, 0, 0" />
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+</Styles>

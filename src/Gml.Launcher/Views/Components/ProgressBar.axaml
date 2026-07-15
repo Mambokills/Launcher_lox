@@ -1,0 +1,151 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Gml.Launcher.Views.Components">
+    <Design.PreviewWith>
+        <controls:ProgressBar />
+    </Design.PreviewWith>
+
+    <!-- Glitch shake for the whole bar -->
+    <Style Selector="Panel.CyberProgressGlitch">
+        <Style.Animations>
+            <Animation Duration="0:0:2" IterationCount="INFINITE">
+                <KeyFrame Cue="0%">
+                    <Setter Property="TranslateTransform.X" Value="0" />
+                    <Setter Property="TranslateTransform.Y" Value="0" />
+                </KeyFrame>
+                <KeyFrame Cue="3%">
+                    <Setter Property="TranslateTransform.X" Value="0" />
+                    <Setter Property="TranslateTransform.Y" Value="0" />
+                </KeyFrame>
+                <KeyFrame Cue="4%">
+                    <Setter Property="TranslateTransform.X" Value="-2" />
+                    <Setter Property="TranslateTransform.Y" Value="-3" />
+                </KeyFrame>
+                <KeyFrame Cue="5%">
+                    <Setter Property="TranslateTransform.X" Value="2" />
+                    <Setter Property="TranslateTransform.Y" Value="1" />
+                </KeyFrame>
+                <KeyFrame Cue="6%">
+                    <Setter Property="TranslateTransform.X" Value="0" />
+                    <Setter Property="TranslateTransform.Y" Value="0" />
+                </KeyFrame>
+                <KeyFrame Cue="23%">
+                    <Setter Property="TranslateTransform.X" Value="0" />
+                    <Setter Property="TranslateTransform.Y" Value="0" />
+                </KeyFrame>
+                <KeyFrame Cue="24%">
+                    <Setter Property="TranslateTransform.X" Value="-8" />
+                    <Setter Property="TranslateTransform.Y" Value="-2" />
+                </KeyFrame>
+                <KeyFrame Cue="25%">
+                    <Setter Property="TranslateTransform.X" Value="6" />
+                    <Setter Property="TranslateTransform.Y" Value="4" />
+                </KeyFrame>
+                <KeyFrame Cue="26%">
+                    <Setter Property="TranslateTransform.X" Value="-3" />
+                    <Setter Property="TranslateTransform.Y" Value="-6" />
+                </KeyFrame>
+                <KeyFrame Cue="27%">
+                    <Setter Property="TranslateTransform.X" Value="4" />
+                    <Setter Property="TranslateTransform.Y" Value="3" />
+                </KeyFrame>
+                <KeyFrame Cue="28%">
+                    <Setter Property="TranslateTransform.X" Value="0" />
+                    <Setter Property="TranslateTransform.Y" Value="0" />
+                </KeyFrame>
+                <KeyFrame Cue="100%">
+                    <Setter Property="TranslateTransform.X" Value="0" />
+                    <Setter Property="TranslateTransform.Y" Value="0" />
+                </KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+
+    <Style Selector="controls|ProgressBar">
+        <Setter Property="Background" Value="{StaticResource FrameBackgroundColor}" />
+        <Setter Property="BorderBrush" Value="{StaticResource FrameBackgroundBorderColor}" />
+        <Setter Property="CornerRadius" Value="50" />
+        <Setter Property="BorderThickness" Value="1" />
+
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Classes="IosGlass"
+                        BorderThickness="1"
+                        HorizontalAlignment="Center"
+                        Padding="10, 10, 20, 10"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                    <Border.BorderBrush>
+                        <LinearGradientBrush StartPoint="0%, 0%" EndPoint="100%, 0%">
+                            <GradientStop Offset="0.0" Color="Transparent" />
+                            <GradientStop Offset="0.3" Color="#F3E600" />
+                            <GradientStop Offset="0.7" Color="#F3E600" />
+                            <GradientStop Offset="1.0" Color="Transparent" />
+                        </LinearGradientBrush>
+                    </Border.BorderBrush>
+
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="8">
+
+                        <!-- Cyberpunk bar column -->
+                        <StackPanel Spacing="6" Width="56" VerticalAlignment="Center">
+
+                            <!-- Percent text -->
+                            <TextBlock Text="{TemplateBinding Percentage}"
+                                       HorizontalAlignment="Center"
+                                       FontSize="14"
+                                       FontWeight="Bold"
+                                       FontFamily="Consolas"
+                                       Foreground="{DynamicResource PrimaryColor}" />
+
+                            <!-- Glitch container -->
+                            <Panel Classes="CyberProgressGlitch"
+                                   Height="6">
+                                <Panel.RenderTransform>
+                                    <TranslateTransform X="0" Y="0" />
+                                </Panel.RenderTransform>
+
+                                <!-- Skew wrapper -->
+                                <Panel>
+                                    <Panel.RenderTransform>
+                                        <SkewTransform AngleX="30" />
+                                    </Panel.RenderTransform>
+
+                                    <!-- Track -->
+                                    <Border Background="#333333"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch" />
+
+                                    <!-- Fill bar -->
+                                    <Border Name="PART_FillBar"
+                                            Background="#F3E600"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Stretch"
+                                            MinWidth="0" />
+                                </Panel>
+                            </Panel>
+                        </StackPanel>
+
+                        <!-- Text info -->
+                        <StackPanel VerticalAlignment="Center"
+                                    Spacing="3">
+                            <TextBlock Foreground="{DynamicResource HeadlineColor}"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Text="{TemplateBinding Headline}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Foreground="{DynamicResource ContentColor}"
+                                           MinWidth="145"
+                                           FontSize="12"
+                                           Text="{TemplateBinding Description}" />
+                                <TextBlock Foreground="{DynamicResource ContentColor}"
+                                           FontSize="12"
+                                           Text="{TemplateBinding Speed}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+</Styles>
